@@ -1,0 +1,38 @@
+rules_version = '2';
+
+// Reference Firestore Security Rules for the Ana Muslim Account Deletion Portal.
+// IMPORTANT: The database `ai-studio-android-ecb6c613-c86f-4921-9d77-608c53191f94`
+// is shared with the Android app (`com.aistudio.anamuslim.quranqibla.mhaglm`).
+// Do NOT overwrite your live Android rules wholesale with the default-deny block below;
+// instead, verify/merge the `/users/{userId}` `allow get, delete` rules into your
+// existing production ruleset so live chat and report collections continue working.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny all unspecified paths by default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    match /users/{userId} {
+      // Only the verified account owner may read or permanently delete their own profile document.
+      // Listing /users is strictly forbidden to isolate PII (email, displayName, photoURL).
+      allow get: if isSignedIn() && isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create, update: if false;
+      allow delete: if isSignedIn() && isValidId(userId) && isOwner(userId);
+    }
+  }
+}

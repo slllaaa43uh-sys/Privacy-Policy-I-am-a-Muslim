@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-900: #0b3d29;
+  --color-brand-800: #0f4d34;
+  --color-brand-950: #07291c;
+  --color-brand-tint: #f3f6f4;
+  --color-brand-border: #d9e1dd;
+
+  --color-gold-500: #d4af37;
+  --color-gold-600: #b89423;
+  --color-gold-700: #8a6c12;
+  --color-gold-tint: #fbf8ee;
+
+  --color-ink-900: #111c17;
+  --color-ink-700: #33433c;
+  --color-ink-500: #55665e;
+
+  --color-danger-700: #a61b2b;
+  --color-danger-800: #871421;
+  --color-danger-tint: #fdf3f4;
+  --color-danger-border: #edc8cc;
+
+  --font-arabic-display: "Amiri", Georgia, serif;
+  --font-arabic-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-latin-display: "Cormorant Garamond", Georgia, serif;
+  --font-latin-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono-code: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html[lang="ar"] {
+    font-family: var(--font-arabic-sans);
+  }
+
+  html[lang="en"] {
+    font-family: var(--font-latin-sans);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.font-display-ar {
+  font-family: var(--font-arabic-display);
+}
+
+.font-display-en {
+  font-family: var(--font-latin-display);
+}
+
+.font-code {
+  font-family: var(--font-mono-code);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp subtle scroll anchor offset beneath fixed header */
+section[id] {
+  scroll-margin-top: 76px;
+}
+
+/* Refined focus ring matching brand gold/green accessibility */
+:focus-visible {
+  outline: 2px solid #0b3d29;
+  outline-offset: 2px;
+}

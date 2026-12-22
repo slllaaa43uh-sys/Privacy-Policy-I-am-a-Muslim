@@ -1,0 +1,6 @@
+{
+  "name": "Ana Muslim — Account & Data Deletion",
+  "description": "Official account and data deletion instructions, direct Google sign-in deletion, and email request page for Ana Muslim (أنا مسلم - قرآن وأذكار), compliant with Google Play Console Data Safety requirements.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
